@@ -60,9 +60,15 @@ def chat(messages, tools=None, json_schema=None):
             msg = client().chat.completions.create(**kw).choices[0].message
         else:
             raise
-    calls = [{"id": c.id, "name": c.function.name,
-              "args": json.loads(c.function.arguments or "{}")}
-             for c in (msg.tool_calls or [])]
+    calls = []
+    for c in (msg.tool_calls or []):
+        try:
+            args = json.loads(c.function.arguments or "{}")
+            if not isinstance(args, dict):
+                args = {"_raw": args}
+        except json.JSONDecodeError:
+            args = {"_raw": c.function.arguments}
+        calls.append({"id": c.id, "name": c.function.name, "args": args})
     return {"content": msg.content, "tool_calls": calls}
 
 

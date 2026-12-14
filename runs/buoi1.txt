@@ -17,7 +17,7 @@ Chi tiết:
 - **Tổng tiền:** 45.000.000đ
 - **Ghi chú:** Shipper đã nhận hàng lúc 09:30.
 
-Anh/chị vui lòng chờ shipper giao hàng nhé. Nếu có vấn đề gì, anh/chị có thể liên hệ hotline **028.3888.1234** để được hỗ trợ thêm.
+Anh/chị vui lòng chờ shipper giao hàng trong ngày nhé. Nếu có vấn đề gì, anh/chị có thể liên hệ hotline **028.3888.1234** để được hỗ trợ thêm.
 
 ===== Câu 2 =====
 Q: Còn laptop Dell XPS 13 trong kho không?
@@ -27,9 +27,7 @@ Trace:
   [step 1] tool check_stock({'product': 'Dell XPS 13'}) lần 1
   [step 2] model trả lời cuối
 Đáp (stop_reason=completed, steps=2, handoff=False):
-  Còn ạ! Laptop Dell XPS 13 hiện có **5 cái** trong kho, giá **45.000.000đ**.
-
-Anh/chị cần hỗ trợ thêm gì không?
+  Còn 5 cái Laptop Dell XPS 13 trong kho, giá 45.000.000đ/cái. Anh/chị cần hỗ trợ thêm gì không ạ?
 
 ===== Câu 3 =====
 Q: Mình muốn đổi hàng mua hồi tháng trước, nhưng mình không nhớ mã đơn, số điện thoại đăng ký là 0901234567.
@@ -38,12 +36,15 @@ Trace:
   [intent] {"intent":"exchange","order_id":null,"phone":"0901234567","product":null}
   [step 1] model trả lời cuối
 Đáp (stop_reason=completed, steps=1, handoff=False):
-  Xin chào, mình rất sẵn lòng hỗ trợ bạn đổi hàng!
+  Chào bạn, cảm ơn bạn đã liên hệ TechZone.
 
-Tuy nhiên, để tra cứu thông tin đơn hàng, hệ thống yêu cầu **mã đơn hàng** (ví dụ: HD-2026-001). Hiện tại, mình không thể tra cứu đơn hàng chỉ bằng số điện thoại.
+Để hỗ trợ đổi hàng, mình cần **mã đơn hàng** (ví dụ: HD-2026-xxx). Hiện tại mình chưa thể tra cứu đơn hàng chỉ bằng số điện thoại qua hệ thống.
 
-Bạn có thể kiểm tra lại email xác nhận đơn hàng hoặc tin nhắn SMS từ TechZone để tìm mã đơn không?
+Bạn có thể kiểm tra lại mã đơn trong:
+- Email xác nhận đơn hàng
+- Tin nhắn SMS từ TechZone
+- Hoặc lịch sử đơn hàng trên app/website
 
-Nếu bạn không thể tìm thấy mã đơn, mình xin phép được chuyển bạn cho nhân viên hỗ trợ trực tiếp để họ có thể tra cứu bằng số điện thoại **0901234567** của bạn. Bạn vui lòng gọi đến số **028.3888.1234** nhé.
+Nếu bạn không tìm thấy mã đơn, mình xin phép **bàn giao cho nhân viên hỗ trợ** để tra cứu theo số điện thoại 0901234567. Bạn vui lòng gọi **028.3888.1234** để được hỗ trợ nhé.
 
-Mình xin lỗi vì sự bất tiện này!
+Cảm ơn bạn!

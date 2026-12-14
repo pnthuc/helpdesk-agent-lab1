@@ -78,5 +78,5 @@ def classify_intent(query: str) -> Intent:
         messages += [{"role": "assistant", "content": raw},
                      {"role": "user",
                       "content": f"validation error: {errors}. Trả lời CHỈ JSON."}]
-    raise SystemExit(f"classify_intent thất bại sau {MAX_TRIES} lần ({errors})"
-                     " -> bàn giao người thật")
+    raise RuntimeError(f"classify_intent thất bại sau {MAX_TRIES} lần ({errors})"
+                       " -> bàn giao người thật")

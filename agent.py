@@ -50,11 +50,17 @@ def _handoff(query, intent, steps, stop_reason, trace):
 
 def run_agent(query: str) -> AgentResult:
     trace = []
-    intent = classify_intent(query)
-    trace.append(f"[intent] {intent.model_dump_json(ensure_ascii=False)}")
+    try:
+        intent = classify_intent(query)
+    except RuntimeError as e:
+        return _handoff(query, Intent(intent="other"), 0, str(e), trace)
+    intent_json = intent.model_dump_json(ensure_ascii=False)
+    trace.append(f"[intent] {intent_json}")
 
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": query}]
+    messages = [
+        {"role": "system", "content": f"{SYSTEM}\nKết quả phân loại ý định sơ bộ: {intent_json}"},
+        {"role": "user", "content": query},
+    ]
     seen = {}
     for step in range(1, MAX_STEPS + 1):
         reply = llm.chat(messages, TOOLS)
