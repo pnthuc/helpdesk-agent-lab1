@@ -1,0 +1,49 @@
+# Buổi 1 — Helpdesk Agent tối thiểu (TechZone)
+# Model: Qwen-27B | max_steps=6 | max_repeats=2
+# Dữ liệu trong data/helpdesk.json là hư cấu.
+
+===== Câu 1 =====
+Q: Mình đặt đơn HD-2026-001 ngày 10/12, giờ đơn đang ở khâu nào rồi?
+Intent: {"intent":"track_order","order_id":"HD-2026-001","phone":null,"product":null}
+Trace:
+  [intent] {"intent":"track_order","order_id":"HD-2026-001","phone":null,"product":null}
+  [step 1] tool lookup_order({'order_id': 'HD-2026-001'}) lần 1
+  [step 2] model trả lời cuối
+Đáp (stop_reason=completed, steps=2, handoff=False):
+  Đơn **HD-2026-001** của anh/chị Nguyễn Văn An hiện đang ở trạng thái: **Đang giao hàng**.
+
+Chi tiết:
+- **Sản phẩm:** Laptop Dell XPS 13 (1 chiếc)
+- **Tổng tiền:** 45.000.000đ
+- **Ghi chú:** Shipper đã nhận hàng lúc 09:30.
+
+Anh/chị vui lòng chờ shipper giao hàng nhé. Nếu có vấn đề gì, anh/chị có thể liên hệ hotline **028.3888.1234** để được hỗ trợ thêm.
+
+===== Câu 2 =====
+Q: Còn laptop Dell XPS 13 trong kho không?
+Intent: {"intent":"check_inventory","order_id":null,"phone":null,"product":"laptop Dell XPS 13"}
+Trace:
+  [intent] {"intent":"check_inventory","order_id":null,"phone":null,"product":"laptop Dell XPS 13"}
+  [step 1] tool check_stock({'product': 'Dell XPS 13'}) lần 1
+  [step 2] model trả lời cuối
+Đáp (stop_reason=completed, steps=2, handoff=False):
+  Còn ạ! Laptop Dell XPS 13 hiện có **5 cái** trong kho, giá **45.000.000đ**.
+
+Anh/chị cần hỗ trợ thêm gì không?
+
+===== Câu 3 =====
+Q: Mình muốn đổi hàng mua hồi tháng trước, nhưng mình không nhớ mã đơn, số điện thoại đăng ký là 0901234567.
+Intent: {"intent":"exchange","order_id":null,"phone":"0901234567","product":null}
+Trace:
+  [intent] {"intent":"exchange","order_id":null,"phone":"0901234567","product":null}
+  [step 1] model trả lời cuối
+Đáp (stop_reason=completed, steps=1, handoff=False):
+  Xin chào, mình rất sẵn lòng hỗ trợ bạn đổi hàng!
+
+Tuy nhiên, để tra cứu thông tin đơn hàng, hệ thống yêu cầu **mã đơn hàng** (ví dụ: HD-2026-001). Hiện tại, mình không thể tra cứu đơn hàng chỉ bằng số điện thoại.
+
+Bạn có thể kiểm tra lại email xác nhận đơn hàng hoặc tin nhắn SMS từ TechZone để tìm mã đơn không?
+
+Nếu bạn không thể tìm thấy mã đơn, mình xin phép được chuyển bạn cho nhân viên hỗ trợ trực tiếp để họ có thể tra cứu bằng số điện thoại **0901234567** của bạn. Bạn vui lòng gọi đến số **028.3888.1234** nhé.
+
+Mình xin lỗi vì sự bất tiện này!
