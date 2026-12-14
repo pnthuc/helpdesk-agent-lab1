@@ -1,0 +1,53 @@
+{
+  "orders": [
+    {
+      "order_id": "HD-2026-001",
+      "customer": "Nguyễn Văn An",
+      "phone": "0901234567",
+      "items": [{"name": "Laptop Dell XPS 13", "qty": 1, "price": 45000000}],
+      "total": 45000000,
+      "status": "Đang giao hàng",
+      "created_at": "2026-12-10",
+      "note": "Shipper đã nhận hàng lúc 09:30"
+    },
+    {
+      "order_id": "HD-2026-002",
+      "customer": "Trần Thị Bình",
+      "phone": "0912345678",
+      "items": [{"name": "Tai nghe Sony WH-1000XM5", "qty": 1, "price": 6490000}],
+      "total": 6490000,
+      "status": "Chờ thanh toán",
+      "created_at": "2026-12-12",
+      "note": "Khách chọn thanh toán khi nhận hàng (COD)"
+    },
+    {
+      "order_id": "HD-2026-003",
+      "customer": "Lê Văn Cường",
+      "phone": "0923456789",
+      "items": [{"name": "Điện thoại iPhone 15 128GB", "qty": 1, "price": 19990000}],
+      "total": 19990000,
+      "status": "Đã giao",
+      "created_at": "2026-12-05",
+      "note": "Khách đã nhận hàng ngày 2026-12-07"
+    },
+    {
+      "order_id": "HD-2026-004",
+      "customer": "Phạm Thị Duyên",
+      "phone": "0934567890",
+      "items": [{"name": "Balo chống trộm TechZone", "qty": 2, "price": 450000}],
+      "total": 900000,
+      "status": "Đang đóng gói",
+      "created_at": "2026-12-13",
+      "note": "Kèm phiếu quà tặng"
+    }
+  ],
+  "inventory": [
+    {"product": "Laptop Dell XPS 13", "quantity": 5, "unit": "cái", "price": 45000000},
+    {"product": "Laptop MacBook Air M3", "quantity": 0, "unit": "cái", "price": 32900000},
+    {"product": "Điện thoại iPhone 15 128GB", "quantity": 12, "unit": "chiếc", "price": 19990000},
+    {"product": "Điện thoại Samsung Galaxy S24", "quantity": 3, "unit": "chiếc", "price": 21990000},
+    {"product": "Tai nghe Sony WH-1000XM5", "quantity": 8, "unit": "cái", "price": 6490000},
+    {"product": "Balo chống trộm TechZone", "quantity": 0, "unit": "cái", "price": 450000},
+    {"product": "Sạc dự phòng 20000mAh", "quantity": 25, "unit": "cái", "price": 399000}
+  ]
+}
