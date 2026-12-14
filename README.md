@@ -33,6 +33,8 @@ Dựng một Helpdesk Agent tối thiểu (thuần Python + SDK OpenAI + Pydanti
 ├── agent.py            # vòng lặp agent: budget bước + loop detector
 ├── main.py             # CLI: python main.py "câu hỏi"
 ├── run_buoi1.py        # chạy 3 câu hỏi mẫu -> runs/buoi1.txt
+├── ui.py               # giao diện web test cục bộ (chỉ dùng stdlib)
+├── ui/index.html       # frontend HTML/CSS/JS cho ui.py
 ├── data/helpdesk.json  # dữ liệu GIẢ: đơn hàng + tồn kho
 └── runs/buoi1.txt      # output của buổi 1
 ```
@@ -46,6 +48,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env    # rồi điền OPENAI_API_KEY vào .env
 python main.py "Đơn HD-2026-001 đang ở đâu rồi?"
 python run_buoi1.py            # chạy 3 câu mẫu, ghi ra runs/buoi1.txt
+python ui.py                   # mở giao diện test tại http://localhost:8787
 ```
 
 > Đây là repo demo: mọi dữ liệu đơn hàng / tồn kho trong `data/helpdesk.json`
